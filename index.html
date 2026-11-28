@@ -18,16 +18,21 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 </style>
 <style>
 html{scroll-behavior:smooth}
-.sp-m{opacity:0;animation:14s ease-out infinite both}
+.sp-m{opacity:0;animation:16s ease-out infinite both}
 .sp-m1{animation-name:spm1}.sp-m2{animation-name:spm2}.sp-m3{animation-name:spm3}.sp-m4{animation-name:spm4}.sp-m5{animation-name:spm5}
-.sp-btn{animation:spbtn 14s ease-out infinite both}
-@keyframes spm1{0%,3%{opacity:0;transform:translateY(12px)}6%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
-@keyframes spm2{0%,13%{opacity:0;transform:translateY(12px)}16%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
-@keyframes spm3{0%,24%{opacity:0;transform:translateY(12px)}27%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
-@keyframes spm4{0%,46%{opacity:0;transform:translateY(12px)}49%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
-@keyframes spm5{0%,62%{opacity:0;transform:translateY(12px)}65%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
-@keyframes spbtn{0%,38%{background:#EAF2FF;color:#0A4FB8;transform:none}40%{transform:scale(.94)}42%,100%{background:#1F8A5B;color:#fff;transform:none}}
-@media (prefers-reduced-motion:reduce){.sp-m,.sp-btn{animation:none;opacity:1}}
+.sp-btn{animation:spbtn 16s ease-out infinite both}
+.sp-rec{animation:sprec 16s linear infinite both}.sp-in{animation:spin 16s linear infinite both}
+.sp-dot{animation:spdot 1s ease-in-out infinite}
+@keyframes sprec{0%,16%{opacity:1}18%,96%{opacity:0}100%{opacity:1}}
+@keyframes spin{0%,16%{opacity:0}18%,96%{opacity:1}100%{opacity:0}}
+@keyframes spdot{50%{opacity:.25}}
+@keyframes spm1{0%,18%{opacity:0;transform:translateY(12px)}21%,92%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes spm2{0%,27%{opacity:0;transform:translateY(12px)}30%,92%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes spm3{0%,36%{opacity:0;transform:translateY(12px)}39%,92%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes spm4{0%,54%{opacity:0;transform:translateY(12px)}57%,92%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes spm5{0%,68%{opacity:0;transform:translateY(12px)}71%,92%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes spbtn{0%,48%{background:#EAF2FF;color:#0A4FB8;transform:none}50%{transform:scale(.94)}52%,100%{background:#1F8A5B;color:#fff;transform:none}}
+@media (prefers-reduced-motion:reduce){.sp-m,.sp-btn,.sp-dot,.sp-in{animation:none;opacity:1}.sp-rec{animation:none;opacity:0}}
 @media (max-width:640px){h1{font-size:40px!important}h2{font-size:32px!important}#demo>div{padding:40px 24px!important}#top>div{padding:56px 20px 64px!important}}
 </style>
 </head>
@@ -66,29 +71,79 @@ html{scroll-behavior:smooth}
 </div>
 </div>
 
-<div style="flex: 0 1 340px; min-width: 300px; margin: 0 auto">
-<div style="background: #0E1B24; border-radius: 44px; padding: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.45)">
-<div style="background: #EEF1EE; border-radius: 34px; overflow: hidden; color: #0E1B24">
-<div style="background: #1F5F4F; color: #FFFFFF; padding: 22px 18px 14px; display: flex; align-items: center; gap: 12px">
-<div style="width: 38px; height: 38px; border-radius: 50%; background: #0A5BD3; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">SP</div>
-<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">ShuttlePing</span><span style="font-size: 12px; color: #CFE5DD">işletme hesabı</span></div>
+<div style="flex: 0 1 330px; min-width: 300px; margin: 0 auto; position: relative">
+<span style="position: absolute; left: -3px; top: 128px; width: 4px; height: 34px; border-radius: 3px 0 0 3px; background: #3A4048"></span>
+<span style="position: absolute; left: -3px; top: 178px; width: 4px; height: 58px; border-radius: 3px 0 0 3px; background: #3A4048"></span>
+<span style="position: absolute; left: -3px; top: 246px; width: 4px; height: 58px; border-radius: 3px 0 0 3px; background: #3A4048"></span>
+<span style="position: absolute; right: -3px; top: 196px; width: 4px; height: 86px; border-radius: 0 3px 3px 0; background: #3A4048"></span>
+<div style="background: linear-gradient(145deg, #4A515A, #1C2026 40%, #2C3139); border-radius: 54px; padding: 11px; box-shadow: 0 40px 90px rgba(0,0,0,.55), inset 0 0 0 1.5px #5B636D">
+<div style="background: #000; border-radius: 44px; padding: 3px">
+<div style="background: #EFEAE2; border-radius: 41px; overflow: hidden; color: #111B21; position: relative; display: flex; flex-direction: column; height: 640px">
+<div style="position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 104px; height: 30px; border-radius: 20px; background: #000; z-index: 2"></div>
+<div style="background: #F7F8FA; padding: 15px 26px 6px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600">
+<span>08:12</span>
+<span style="display: flex; gap: 5px; align-items: center">
+<svg width="17" height="11" viewBox="0 0 17 11" aria-hidden="true" fill="#111B21"><rect x="0" y="7" width="3" height="4" rx="1"></rect><rect x="4.5" y="5" width="3" height="6" rx="1"></rect><rect x="9" y="2.5" width="3" height="8.5" rx="1"></rect><rect x="13.5" y="0" width="3" height="11" rx="1"></rect></svg>
+<svg width="15" height="11" viewBox="0 0 15 11" aria-hidden="true" fill="none" stroke="#111B21" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4a9 9 0 0 1 12 0M4 6.6a5.4 5.4 0 0 1 7 0"></path><circle cx="7.5" cy="9.3" r="1.1" fill="#111B21" stroke="none"></circle></svg>
+<svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3.2" fill="none" stroke="#111B21" opacity=".45"></rect><rect x="2" y="2" width="15" height="8" rx="2" fill="#111B21"></rect><rect x="22.5" y="4" width="1.8" height="4" rx="1" fill="#111B21" opacity=".45"></rect></svg>
+</span>
 </div>
-<div style="padding: 16px 12px 20px; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; line-height: 1.45">
-<div class="sp-m sp-m1" style="align-self: flex-end; max-width: 82%; background: #D7F5C8; border-radius: 12px 12px 2px 12px; padding: 9px 11px">Yarın 08:30 Dalaman Havalimanı → Ölüdeniz, Örnek Otel. 4 kişi, uçuş PC1234, 1.200 TL</div>
-<div class="sp-m sp-m2" style="align-self: flex-start; max-width: 86%; background: #FFFFFF; border-radius: 12px 12px 12px 2px; padding: 9px 11px">#1024 kaydedildi. 3 şoföre gönderildi.</div>
-<div class="sp-m sp-m3" style="align-self: flex-start; width: 86%; background: #FFFFFF; border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 4px; border: 1px solid #DCE3DF">
-<span style="font-size: 11px; font-weight: 600; color: #5B6B74; text-transform: uppercase; letter-spacing: .05em">Şoföre giden mesaj</span>
+<div style="background: #F7F8FA; padding: 6px 12px 9px; display: flex; align-items: center; gap: 9px; border-bottom: 1px solid #E2E5E8">
+<svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true" fill="none" stroke="#1D9BF0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2 10l8 8"></path></svg>
+<div style="width: 36px; height: 36px; border-radius: 50%; background: #0A5BD3; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex: none">SP</div>
+<div style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-weight: 600; font-size: 15px">ShuttlePing</span><span style="font-size: 11.5px; color: #667781">çevrimiçi</span></div>
+<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1D9BF0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="2.5"></rect><path d="M15 10.5l6-3.5v10l-6-3.5"></path></svg>
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1D9BF0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg>
+</div>
+<div style="flex: 1; min-height: 0; padding: 10px 10px 8px; display: flex; flex-direction: column; justify-content: flex-end; gap: 7px; background-color: #EFEAE2; background-image: radial-gradient(rgba(120,100,80,.07) 1.2px, transparent 1.3px); background-size: 14px 14px">
+<span style="align-self: center; font-size: 11px; color: #54656F; background: #FFFFFF; padding: 3px 10px; border-radius: 7px; box-shadow: 0 1px 0.5px rgba(11,20,26,.1)">Bugün</span>
+<div class="sp-m sp-m1" style="align-self: flex-end; width: 74%; background: #D9FDD3; border-radius: 9px 2px 9px 9px; padding: 7px 8px 4px; font-size: 13px; line-height: 1.4; color: #111B21; box-shadow: 0 1px 0.5px rgba(11,20,26,.13)">
+<div style="display: flex; align-items: center; gap: 8px">
+<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="#54656F"><path d="M7 4.5v15l12-7.5z"></path></svg>
+<div style="display: flex; align-items: center; gap: 2px; flex: 1; height: 22px"><span style="width: 3px; height: 20px; border-radius: 2px; background: #2E7D5B"></span><span style="width: 3px; height: 12px; border-radius: 2px; background: #2E7D5B"></span><span style="width: 3px; height: 14px; border-radius: 2px; background: #2E7D5B"></span><span style="width: 3px; height: 6px; border-radius: 2px; background: #2E7D5B"></span><span style="width: 3px; height: 9px; border-radius: 2px; background: #2E7D5B"></span><span style="width: 3px; height: 8px; border-radius: 2px; background: #2E7D5B"></span><span style="width: 3px; height: 9px; border-radius: 2px; background: #2E7D5B"></span><span style="width: 3px; height: 20px; border-radius: 2px; background: #2E7D5B"></span><span style="width: 3px; height: 6px; border-radius: 2px; background: #2E7D5B"></span><span style="width: 3px; height: 8px; border-radius: 2px; background: #8FB8A3"></span><span style="width: 3px; height: 15px; border-radius: 2px; background: #8FB8A3"></span><span style="width: 3px; height: 6px; border-radius: 2px; background: #8FB8A3"></span><span style="width: 3px; height: 9px; border-radius: 2px; background: #8FB8A3"></span><span style="width: 3px; height: 14px; border-radius: 2px; background: #8FB8A3"></span><span style="width: 3px; height: 14px; border-radius: 2px; background: #8FB8A3"></span><span style="width: 3px; height: 9px; border-radius: 2px; background: #8FB8A3"></span><span style="width: 3px; height: 15px; border-radius: 2px; background: #8FB8A3"></span><span style="width: 3px; height: 9px; border-radius: 2px; background: #8FB8A3"></span><span style="width: 3px; height: 8px; border-radius: 2px; background: #8FB8A3"></span><span style="width: 3px; height: 14px; border-radius: 2px; background: #8FB8A3"></span><span style="width: 3px; height: 6px; border-radius: 2px; background: #8FB8A3"></span><span style="width: 3px; height: 9px; border-radius: 2px; background: #8FB8A3"></span><span style="width: 3px; height: 15px; border-radius: 2px; background: #8FB8A3"></span><span style="width: 3px; height: 6px; border-radius: 2px; background: #8FB8A3"></span><span style="width: 3px; height: 14px; border-radius: 2px; background: #8FB8A3"></span><span style="width: 3px; height: 6px; border-radius: 2px; background: #8FB8A3"></span></div>
+<div style="width: 30px; height: 30px; border-radius: 50%; background: #2E7D5B; display: flex; align-items: center; justify-content: center; flex: none"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: #667781; margin-top: 1px"><span style="padding-left: 30px">0:12</span><span style="display: flex; gap: 3px; align-items: center">08:12<svg width="16" height="11" viewBox="0 0 16 11" aria-hidden="true" fill="none" stroke="#3497F9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3 3 6-7M6 8.5l.5.5 6-7"></path></svg></span></div>
+</div>
+<div class="sp-m sp-m2" style="align-self: flex-start; max-width: 86%; background: #FFFFFF; border-radius: 2px 9px 9px 9px; padding: 7px 9px 4px; font-size: 13px; line-height: 1.4; color: #111B21; box-shadow: 0 1px 0.5px rgba(11,20,26,.13)">
+<span style="display: block; font-size: 11.5px; color: #667781; font-style: italic; margin-bottom: 3px">Sesli mesaj yazıya çevrildi</span>
+<span style="display: block">Bugün 10:30 Dalaman Havalimanı → Ölüdeniz, 4 kişi, uçuş PC1234, 1.200 TL</span>
+<span style="display: block; margin-top: 4px; font-weight: 600">#1024 kaydedildi, 3 şoföre gönderildi.</span>
+<span style="display: flex; justify-content: flex-end; align-items: center; gap: 3px; font-size: 10.5px; color: #667781; margin-top: 2px">08:12</span>
+</div>
+<div class="sp-m sp-m3" style="align-self: flex-start; width: 86%; background: #FFFFFF; border-radius: 9px; padding: 8px 9px 5px; display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.4; color: #111B21; box-shadow: 0 1px 0.5px rgba(11,20,26,.13)">
+<span style="font-size: 10.5px; font-weight: 600; color: #667781; text-transform: uppercase; letter-spacing: .05em">Şoföre giden mesaj</span>
 <span style="font-weight: 600">Yeni iş #1024</span>
 <span>Gönderen: Ahmet'ten (Örnek Turizm)</span>
-<span>Alış: 08:30 · Dalaman Havalimanı</span>
+<span>Alış: 10:30 · Dalaman Havalimanı</span>
 <span>Hak ediş: 1.200 TL</span>
-<span class="sp-btn" style="margin-top: 6px; text-align: center; padding: 9px; border-radius: 8px; background: #EAF2FF; color: #0A4FB8; font-weight: 600">Alırım</span>
+<span class="sp-btn" style="margin-top: 6px; text-align: center; padding: 8px; border-radius: 7px; background: #EAF2FF; color: #0A4FB8; font-weight: 600">Alırım</span>
 </div>
-<div class="sp-m sp-m4" style="align-self: flex-start; max-width: 86%; background: #FFFFFF; border-radius: 12px 12px 12px 2px; padding: 9px 11px; display: flex; gap: 6px; align-items: center">
-<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1F8A5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>
-<span>#1024 Kerem Y. tarafından alındı.</span>
+<div class="sp-m sp-m4" style="align-self: flex-start; max-width: 86%; background: #FFFFFF; border-radius: 2px 9px 9px 9px; padding: 7px 9px 4px; font-size: 13px; line-height: 1.4; color: #111B21; box-shadow: 0 1px 0.5px rgba(11,20,26,.13)">
+<span style="display: flex; gap: 6px; align-items: center"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1F8A5B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>#1024 Kerem Y. tarafından alındı.</span>
+<span style="display: flex; justify-content: flex-end; align-items: center; gap: 3px; font-size: 10.5px; color: #667781; margin-top: 2px">08:13</span>
 </div>
-<div class="sp-m sp-m5" style="align-self: flex-start; max-width: 86%; background: #FFFFFF; border-radius: 12px 12px 12px 2px; padding: 9px 11px">PC1234 20 dk rötarlı. Alış saati 08:50 olarak güncellendi, şoföre bildirildi.</div>
+<div class="sp-m sp-m5" style="align-self: flex-start; max-width: 86%; background: #FFFFFF; border-radius: 2px 9px 9px 9px; padding: 7px 9px 4px; font-size: 13px; line-height: 1.4; color: #111B21; box-shadow: 0 1px 0.5px rgba(11,20,26,.13)">
+<span>PC1234 20 dk rötarlı. Alış saati 10:50 olarak güncellendi, şoföre bildirildi.</span>
+<span style="display: flex; justify-content: flex-end; align-items: center; gap: 3px; font-size: 10.5px; color: #667781; margin-top: 2px">08:14</span>
+</div>
+</div>
+<div style="background: #F7F8FA; padding: 7px 10px 22px; position: relative; border-top: 1px solid #E2E5E8">
+<div class="sp-in" style="display: flex; align-items: center; gap: 9px">
+<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1D9BF0" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+<span style="flex: 1; background: #FFFFFF; border: 1px solid #E2E5E8; border-radius: 18px; padding: 7px 12px; font-size: 13px; color: #8696A0">Mesaj</span>
+<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1D9BF0" stroke-width="1.9" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h2l1.5-2h6l1.5 2h2A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1D9BF0" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+</div>
+<div class="sp-rec" style="position: absolute; left: 10px; right: 10px; top: 7px; display: flex; align-items: center; gap: 10px; opacity: 0">
+<span class="sp-dot" style="width: 10px; height: 10px; border-radius: 50%; background: #EA4335"></span>
+<span style="font-size: 14px; font-variant-numeric: tabular-nums; color: #111B21">0:12</span>
+<span style="flex: 1; font-size: 12.5px; color: #8696A0">‹ İptal için kaydır</span>
+<span style="width: 42px; height: 42px; margin: -6px 0; border-radius: 50%; background: #25A55F; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 7px rgba(37,165,95,.18)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></span>
+</div>
+<span style="position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%); width: 120px; height: 5px; border-radius: 3px; background: #111B21"></span>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -197,7 +252,7 @@ html{scroll-behavior:smooth}
 <th style="padding: 10px 12px; border-bottom: 1px solid #E3E8EB">No</th><th style="padding: 10px 12px; border-bottom: 1px solid #E3E8EB">Alış</th><th style="padding: 10px 12px; border-bottom: 1px solid #E3E8EB">Güzergâh</th><th style="padding: 10px 12px; border-bottom: 1px solid #E3E8EB">Şoför</th><th style="padding: 10px 12px; border-bottom: 1px solid #E3E8EB">Durum</th>
 </tr></thead>
 <tbody>
-<tr><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3; font-weight: 600">#1024</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3">29 Kas 08:50</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3">Dalaman Havalimanı → Ölüdeniz</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3">Kerem Y.</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3"><span style="background: #E3F5EA; color: #17663F; padding: 4px 10px; border-radius: 99px; font-weight: 600; font-size: 12px">Atandı</span></td></tr>
+<tr><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3; font-weight: 600">#1024</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3">29 Kas 10:50</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3">Dalaman Havalimanı → Ölüdeniz</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3">Kerem Y.</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3"><span style="background: #E3F5EA; color: #17663F; padding: 4px 10px; border-radius: 99px; font-weight: 600; font-size: 12px">Atandı</span></td></tr>
 <tr><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3; font-weight: 600">#1025</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3">29 Kas 11:15</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3">Göcek Marina → Dalaman Havalimanı</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3">—</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3"><span style="background: #FFF1E6; color: #9A3C12; padding: 4px 10px; border-radius: 99px; font-weight: 600; font-size: 12px">Havuzda</span></td></tr>
 <tr><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3; font-weight: 600">#1026</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3">29 Kas 14:00</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3">Çalış Plajı → Saklıkent</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3">Serkan D.</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3"><span style="background: #E3F5EA; color: #17663F; padding: 4px 10px; border-radius: 99px; font-weight: 600; font-size: 12px">Atandı</span></td></tr>
 <tr><td style="padding: 14px 12px; font-weight: 600">#1027</td><td style="padding: 14px 12px">29 Kas 19:30</td><td style="padding: 14px 12px">Dalaman Havalimanı → Hisarönü</td><td style="padding: 14px 12px">Kerem Y.</td><td style="padding: 14px 12px"><span style="background: #EAF2FF; color: #0A4FB8; padding: 4px 10px; border-radius: 99px; font-weight: 600; font-size: 12px">Uçuş takipte</span></td></tr>
