@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShuttlePing — Transfer firmaları için WhatsApp dağıtım sistemi</title>
+<meta name="description" content="İşi WhatsApp'tan yolla, şoför alırım desin. ShuttlePing transfer firmaları için rezervasyon, şoför dağıtımı, uçuş takibi ve şoför cari hesabı. Transfer başına 1 $.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="ShuttlePing">
+<meta property="og:description" content="İşi WhatsApp'tan yolla. Şoför alırım desin.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%230A5BD3'/%3E%3Ccircle cx='13' cy='23' r='3.2' fill='white'/%3E%3Cpath d='M13 15a8 8 0 0 1 8 8M13 9a14 14 0 0 1 14 14' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F7F8}
+a{color:#0A4FB8}a:hover{color:#083B8A}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
+</style>
+<style>
+html{scroll-behavior:smooth}
+.sp-m{opacity:0;animation:14s ease-out infinite both}
+.sp-m1{animation-name:spm1}.sp-m2{animation-name:spm2}.sp-m3{animation-name:spm3}.sp-m4{animation-name:spm4}.sp-m5{animation-name:spm5}
+.sp-btn{animation:spbtn 14s ease-out infinite both}
+@keyframes spm1{0%,3%{opacity:0;transform:translateY(12px)}6%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes spm2{0%,13%{opacity:0;transform:translateY(12px)}16%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes spm3{0%,24%{opacity:0;transform:translateY(12px)}27%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes spm4{0%,46%{opacity:0;transform:translateY(12px)}49%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes spm5{0%,62%{opacity:0;transform:translateY(12px)}65%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes spbtn{0%,38%{background:#EAF2FF;color:#0A4FB8;transform:none}40%{transform:scale(.94)}42%,100%{background:#1F8A5B;color:#fff;transform:none}}
+@media (prefers-reduced-motion:reduce){.sp-m,.sp-btn{animation:none;opacity:1}}
+@media (max-width:640px){h1{font-size:40px!important}h2{font-size:32px!important}#demo>div{padding:40px 24px!important}#top>div{padding:56px 20px 64px!important}}
+</style>
+</head>
+<body>
+<div style="width: 100%; font-family: Inter, system-ui, sans-serif; color: #0E1B24; background: #F5F7F8">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E3E8EB">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0E1B24">
+<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#0A5BD3"></rect><circle cx="13" cy="23" r="3.2" fill="#fff"></circle><path d="M13 15a8 8 0 0 1 8 8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"></path><path d="M13 9a14 14 0 0 1 14 14" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".6"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.02em">Shuttle<span style="color: #0A5BD3">Ping</span></span>
+</a>
+<nav aria-label="Ana menü" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
+<a href="#nasil" style="color: #33444F; text-decoration: none">Nasıl çalışır</a>
+<a href="#ozellikler" style="color: #33444F; text-decoration: none">Özellikler</a>
+<a href="#fiyat" style="color: #33444F; text-decoration: none">Fiyat</a>
+<a href="#sss" style="color: #33444F; text-decoration: none">SSS</a>
+<a href="https://kamertulu-cmd.github.io/fethiye-shuttle-panel/" style="color: #33444F; text-decoration: none">Panel girişi</a>
+<a href="#demo" style="background: #0A5BD3; color: #FFFFFF; text-decoration: none; padding: 12px 20px; border-radius: 10px; font-weight: 600">Demo iste</a>
+</nav>
+</div>
+</header>
+
+<section id="top" style="background: #0B2233; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8FC2FF">Transfer firmaları için WhatsApp dağıtım sistemi</p>
+<h1 style="margin: 0; font-size: 60px; line-height: 1.04; letter-spacing: -0.03em; font-weight: 700">İşi WhatsApp'tan yolla.<br>Şoför <span style="color: #FF7A4D">"alırım"</span> desin.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #C9D6DF; max-width: 560px">Rezervasyonu tek mesajla yaz, ShuttlePing işi şoförlerine dağıtsın, uçuşu takip etsin, hesabı tutsun. Şoförlerin uygulama indirmesine gerek yok.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
+<a href="#demo" style="background: #0A5BD3; color: #FFFFFF; text-decoration: none; padding: 16px 26px; border-radius: 12px; font-weight: 600; font-size: 16px">WhatsApp'tan demo iste</a>
+<a href="#nasil" style="color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 12px; font-weight: 600; font-size: 16px; border: 1px solid #3B5466">Nasıl çalışır?</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 12px; font-size: 14px; color: #A9BBC7">
+<span>Kurulum yok</span><span>Aylık sabit ücret yok</span><span>Transfer başına 1 $</span>
+</div>
+</div>
+
+<div style="flex: 0 1 340px; min-width: 300px; margin: 0 auto">
+<div style="background: #0E1B24; border-radius: 44px; padding: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.45)">
+<div style="background: #EEF1EE; border-radius: 34px; overflow: hidden; color: #0E1B24">
+<div style="background: #1F5F4F; color: #FFFFFF; padding: 22px 18px 14px; display: flex; align-items: center; gap: 12px">
+<div style="width: 38px; height: 38px; border-radius: 50%; background: #0A5BD3; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">SP</div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">ShuttlePing</span><span style="font-size: 12px; color: #CFE5DD">işletme hesabı</span></div>
+</div>
+<div style="padding: 16px 12px 20px; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; line-height: 1.45">
+<div class="sp-m sp-m1" style="align-self: flex-end; max-width: 82%; background: #D7F5C8; border-radius: 12px 12px 2px 12px; padding: 9px 11px">Yarın 08:30 Dalaman Havalimanı → Ölüdeniz, Örnek Otel. 4 kişi, uçuş PC1234, 1.200 TL</div>
+<div class="sp-m sp-m2" style="align-self: flex-start; max-width: 86%; background: #FFFFFF; border-radius: 12px 12px 12px 2px; padding: 9px 11px">#1024 kaydedildi. 3 şoföre gönderildi.</div>
+<div class="sp-m sp-m3" style="align-self: flex-start; width: 86%; background: #FFFFFF; border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 4px; border: 1px solid #DCE3DF">
+<span style="font-size: 11px; font-weight: 600; color: #5B6B74; text-transform: uppercase; letter-spacing: .05em">Şoföre giden mesaj</span>
+<span style="font-weight: 600">Yeni iş #1024</span>
+<span>Gönderen: Ahmet'ten (Örnek Turizm)</span>
+<span>Alış: 08:30 · Dalaman Havalimanı</span>
+<span>Hak ediş: 1.200 TL</span>
+<span class="sp-btn" style="margin-top: 6px; text-align: center; padding: 9px; border-radius: 8px; background: #EAF2FF; color: #0A4FB8; font-weight: 600">Alırım</span>
+</div>
+<div class="sp-m sp-m4" style="align-self: flex-start; max-width: 86%; background: #FFFFFF; border-radius: 12px 12px 12px 2px; padding: 9px 11px; display: flex; gap: 6px; align-items: center">
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1F8A5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>
+<span>#1024 Kerem Y. tarafından alındı.</span>
+</div>
+<div class="sp-m sp-m5" style="align-self: flex-start; max-width: 86%; background: #FFFFFF; border-radius: 12px 12px 12px 2px; padding: 9px 11px">PC1234 20 dk rötarlı. Alış saati 08:50 olarak güncellendi, şoföre bildirildi.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="nasil" style="padding: 96px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #0A5BD3">Nasıl çalışır</p>
+<h2 style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em">Üç adım. Telefonundaki WhatsApp yeterli.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+<div style="background: #FFFFFF; border: 1px solid #E3E8EB; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #0A5BD3">1</span>
+<h3 style="margin: 0; font-size: 22px">İşi yaz ya da söyle</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A5A64">Rezervasyonu düz yazıyla ya da sesli mesajla gönder. Saat, güzergâh, kişi sayısı ve uçuş bilgisini sistem kendisi ayıklar.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E8EB; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #0A5BD3">2</span>
+<h3 style="margin: 0; font-size: 22px">Şoförlere düşer</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A5A64">İş havuza gider, ilk "alırım" diyen alır. İstersen doğrudan bir şoföre atarsın. Her şoför işin kimden geldiğini görür.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E8EB; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #0A5BD3">3</span>
+<h3 style="margin: 0; font-size: 22px">Takip ve hesap kendiliğinden</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A5A64">Uçuş rötarı, alış hatırlatması, şoför hak edişi ve gün sonu raporu otomatik. Sen sadece işi yolla.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="ozellikler" style="padding: 96px 24px; background: #FFFFFF; border-top: 1px solid #E3E8EB; border-bottom: 1px solid #E3E8EB">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #0A5BD3">Özellikler</p>
+<h2 style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em">Sezonun yoğunluğunu tek ekrandan yönet.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px 28px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0A5BD3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>
+<h3 style="margin: 0; font-size: 18px">WhatsApp'ta çalışır</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5A64">Ne yönetici ne şoför yeni bir uygulama öğrenir. Herkes zaten kullandığı yerden çalışır.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0A5BD3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+<h3 style="margin: 0; font-size: 18px">Sesli mesajla iş girişi</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5A64">Direksiyondayken bile işi sesli söyle, sistem yazıya çevirip kaydetsin.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0A5BD3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5L3 11l1.5-1.5 7 1 4-4.5c1-1 2.5-1.5 3.5-.5s.5 2.5-.5 3.5l-4.5 4 1 7L13.5 21 11 13.5z"></path></svg>
+<h3 style="margin: 0; font-size: 18px">Uçuş takibi</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5A64">Rötar ya da erken iniş olursa alış saati güncellenir, şoför anında haberdar olur.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0A5BD3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"></path></svg>
+<h3 style="margin: 0; font-size: 18px">Alış hatırlatması</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5A64">Alış saati yaklaşınca şoföre müşteri ve adres bilgisiyle hatırlatma gider.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0A5BD3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18M16 15h2"></path></svg>
+<h3 style="margin: 0; font-size: 18px">Şoför cari hesabı</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5A64">Hak edişler, ödemeler ve döviz tahsilatları şoför şoför tutulur. Şoför kendi ekstresini WhatsApp'tan ister.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0A5BD3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6M8 13h8M8 17h5"></path></svg>
+<h3 style="margin: 0; font-size: 18px">Gün sonu raporu</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5A64">Her akşam günün transferleri, açık işler ve yarının programı özet olarak gelir.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0A5BD3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18M9 9v11"></path></svg>
+<h3 style="margin: 0; font-size: 18px">Web panel</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5A64">Transferler, şoförler ve hesap hareketleri bilgisayardan da görülür, düzenlenir.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0A5BD3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5A6.5 6.5 0 0 1 21.5 20"></path></svg>
+<h3 style="margin: 0; font-size: 18px">Firmalar arası karışmaz</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5A64">İki firmaya çalışan şoför her işin hangi firmadan geldiğini görür; her firmanın verisi ayrı tutulur.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 96px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #0A5BD3">Web panel</p>
+<h2 style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em">Ofisteyken her şey bir bakışta.</h2>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDE3E7; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(14,27,36,.10)">
+<div style="background: #EEF2F4; padding: 12px 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #DDE3E7">
+<span style="width: 11px; height: 11px; border-radius: 50%; background: #F26B5B"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #F5BF4F"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #5DC466"></span>
+<span style="margin-left: 16px; font-size: 13px; color: #5B6B74; background: #FFFFFF; padding: 5px 14px; border-radius: 8px">panel.shuttleping.com</span>
+</div>
+<div style="display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 200px; max-width: 240px; padding: 20px; border-right: 1px solid #E3E8EB; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">
+<span style="padding: 10px 12px; border-radius: 8px; background: #EAF2FF; color: #0A4FB8">Transferler</span>
+<span style="padding: 10px 12px; color: #4A5A64">Şoförler</span>
+<span style="padding: 10px 12px; color: #4A5A64">Hareketler</span>
+<span style="padding: 10px 12px; color: #4A5A64">Özet</span>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; padding: 24px; overflow-x: auto">
+<table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #5B6B74; font-size: 12px; text-transform: uppercase; letter-spacing: .05em">
+<th style="padding: 10px 12px; border-bottom: 1px solid #E3E8EB">No</th><th style="padding: 10px 12px; border-bottom: 1px solid #E3E8EB">Alış</th><th style="padding: 10px 12px; border-bottom: 1px solid #E3E8EB">Güzergâh</th><th style="padding: 10px 12px; border-bottom: 1px solid #E3E8EB">Şoför</th><th style="padding: 10px 12px; border-bottom: 1px solid #E3E8EB">Durum</th>
+</tr></thead>
+<tbody>
+<tr><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3; font-weight: 600">#1024</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3">29 Kas 08:50</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3">Dalaman Havalimanı → Ölüdeniz</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3">Kerem Y.</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3"><span style="background: #E3F5EA; color: #17663F; padding: 4px 10px; border-radius: 99px; font-weight: 600; font-size: 12px">Atandı</span></td></tr>
+<tr><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3; font-weight: 600">#1025</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3">29 Kas 11:15</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3">Göcek Marina → Dalaman Havalimanı</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3">—</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3"><span style="background: #FFF1E6; color: #9A3C12; padding: 4px 10px; border-radius: 99px; font-weight: 600; font-size: 12px">Havuzda</span></td></tr>
+<tr><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3; font-weight: 600">#1026</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3">29 Kas 14:00</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3">Çalış Plajı → Saklıkent</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3">Serkan D.</td><td style="padding: 14px 12px; border-bottom: 1px solid #EEF1F3"><span style="background: #E3F5EA; color: #17663F; padding: 4px 10px; border-radius: 99px; font-weight: 600; font-size: 12px">Atandı</span></td></tr>
+<tr><td style="padding: 14px 12px; font-weight: 600">#1027</td><td style="padding: 14px 12px">29 Kas 19:30</td><td style="padding: 14px 12px">Dalaman Havalimanı → Hisarönü</td><td style="padding: 14px 12px">Kerem Y.</td><td style="padding: 14px 12px"><span style="background: #EAF2FF; color: #0A4FB8; padding: 4px 10px; border-radius: 99px; font-weight: 600; font-size: 12px">Uçuş takipte</span></td></tr>
+</tbody>
+</table>
+<p style="margin: 16px 0 0; font-size: 12px; color: #5B6B74">Örnek görünüm, kayıtlar temsilîdir.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="fiyat" style="padding: 96px 24px; background: #FFFFFF; border-top: 1px solid #E3E8EB; border-bottom: 1px solid #E3E8EB">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #0A5BD3">Fiyat</p>
+<h2 style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em">İş kadar öde.<br>Kış ayında boşa ücret yok.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5A64">Ay sonunda, o ay sistemden geçen transfer sayısı kadar faturalanırsın. Sezon yoğunsa çok, sakinse az.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; max-width: 460px; border: 2px solid #0A5BD3; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 72px; font-weight: 700; letter-spacing: -0.03em">1 $</span><span style="font-size: 18px; color: #4A5A64">/ transfer</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 16px">
+<span style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0A5BD3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>Kurulum ücreti yok</span>
+<span style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0A5BD3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>Aylık sabit ücret yok</span>
+<span style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0A5BD3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>Şoför sayısına göre ek ücret yok</span>
+<span style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0A5BD3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>Web panel ve raporlar dahil</span>
+</div>
+<p style="margin: 0; font-size: 14px; color: #5B6B74">[DENEME / KAMPANYA BİLGİSİ]</p>
+<a href="#demo" style="background: #0A5BD3; color: #FFFFFF; text-decoration: none; padding: 16px; border-radius: 12px; font-weight: 600; text-align: center">Demo iste</a>
+</div>
+</div>
+</section>
+
+<section id="sss" style="padding: 96px 24px">
+<div style="max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em">Sık sorulanlar</h2>
+<div style="display: flex; flex-direction: column; gap: 0; border-top: 1px solid #DDE3E7">
+<div style="padding: 24px 0; border-bottom: 1px solid #DDE3E7; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 19px">Şoförlerin bir uygulama indirmesi gerekiyor mu?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A5A64">Hayır. İşler WhatsApp'a mesaj olarak gelir, şoför tek dokunuşla "alırım" der.</p></div>
+<div style="padding: 24px 0; border-bottom: 1px solid #DDE3E7; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 19px">Mesajlar hangi numaradan gelir?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A5A64">ShuttlePing'in onaylı WhatsApp işletme numarasından. Her mesajda işin hangi firmadan, kimden geldiği yazar.</p></div>
+<div style="padding: 24px 0; border-bottom: 1px solid #DDE3E7; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 19px">Verilerimi başka firmalar görebilir mi?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A5A64">Hayır. Her firmanın transferleri, şoförleri ve hesapları ayrı tutulur; yalnızca kendi ekibin görür.</p></div>
+<div style="padding: 24px 0; border-bottom: 1px solid #DDE3E7; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 19px">Şoförüm başka bir firmaya da çalışıyorsa ne olur?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A5A64">Sorun olmaz. Her iş firmasıyla birlikte gelir, hesaplar firma firma ayrı tutulur.</p></div>
+<div style="padding: 24px 0; border-bottom: 1px solid #DDE3E7; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 19px">Nasıl başlarım?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A5A64">WhatsApp'tan yaz; firmanı açalım, şoförlerini ekleyelim ve ilk transferi birlikte gönderelim.</p></div>
+</div>
+</div>
+</section>
+
+<section id="demo" style="padding: 0 24px 96px">
+<div style="max-width: 1200px; margin: 0 auto; background: #0B2233; color: #FFFFFF; border-radius: 28px; padding: 64px 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em">Sezon gelmeden sisteme geç.</h2>
+<p style="margin: 0; font-size: 18px; color: #C9D6DF">Bir mesaj at, 10 dakikada canlı demosunu gösterelim.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+<a href="#demo" style="background: #FF7A4D; color: #0E1B24; text-decoration: none; padding: 18px 28px; border-radius: 12px; font-weight: 700; font-size: 17px">WhatsApp'tan yaz</a>
+<span style="font-size: 15px; color: #A9BBC7">[DEMO NUMARASI]</span>
+</div>
+</div>
+</section>
+
+<footer style="background: #FFFFFF; border-top: 1px solid #E3E8EB">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 14px; color: #4A5A64">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; color: #0E1B24">Shuttle<span style="color: #0A5BD3">Ping</span></span>
+<span>[ŞİRKET ÜNVANI] · [ADRES]</span>
+<span>© 2026 ShuttlePing</span>
+</div>
+<nav aria-label="Alt menü" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<a href="https://kamertulu-cmd.github.io/fethiye-shuttle-panel/">Firma paneli girişi</a>
+<a href="#top">KVKK aydınlatma metni</a>
+<a href="#top">Gizlilik</a>
+<a href="#demo">İletişim</a>
+</nav>
+</div>
+</footer>
+
+</div>
+</body>
+</html>
