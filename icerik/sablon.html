@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>ShuttlePing gönderi şablonu</title>
+<style>
+  @font-face { font-family: "SG"; font-weight: 700; src: url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: "SG"; font-weight: 700; src: url(fonts/space-grotesk-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+  @font-face { font-family: "SG"; font-weight: 500; src: url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: "SG"; font-weight: 500; src: url(fonts/space-grotesk-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+  @font-face { font-family: "IN"; font-weight: 400; src: url(fonts/Inter-Regular.otf); }
+  @font-face { font-family: "IN"; font-weight: 600; src: url(fonts/Inter-SemiBold.otf); }
+  :root { --navy: #0B2233; --blue: #0A5BD3; --orange: #FF7A4D; --mist: #EEF3F7; --ink: #0E1B24; --muted: #4A5A64; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  body { font-family: "IN", sans-serif; }
+  #p { position: relative; width: 1080px; height: 1350px; padding: 96px 88px 0; display: flex; flex-direction: column; overflow: hidden; }
+  #p.dark { background: radial-gradient(1100px 700px at 85% -10%, #15426b 0%, rgba(21,66,107,0) 60%), var(--navy); color: #fff; }
+  #p.light { background: radial-gradient(900px 600px at 100% 0%, #dbe8f6 0%, rgba(219,232,246,0) 65%), var(--mist); color: var(--ink); }
+  .ust { font: 600 30px/1 "IN"; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); margin-bottom: 34px; }
+  .light .ust { color: var(--blue); }
+  h1 { font: 700 92px/1.04 "SG"; letter-spacing: -0.03em; white-space: pre-line; }
+  h1.k { font-size: 76px; }
+  .alt { font: 400 38px/1.4 "IN"; color: #C9D6DF; margin-top: 40px; white-space: pre-line; max-width: 880px; }
+  .light .alt { color: var(--muted); }
+  .grow { flex: 1; }
+  .foot { display: flex; align-items: center; gap: 18px; padding: 40px 0 56px; border-top: 2px solid rgba(255,255,255,.12); margin-top: 32px; }
+  .light .foot { border-top-color: rgba(14,27,36,.1); }
+  .foot b { font: 700 40px/1 "SG"; letter-spacing: -0.02em; }
+  .foot b i { font-style: normal; color: #5FA0FF; }
+  .light .foot b i { color: var(--blue); }
+  .foot span { margin-left: auto; font: 600 30px/1 "IN"; opacity: .7; }
+  .no { position: absolute; top: 96px; right: 88px; font: 600 26px/1 "IN"; opacity: .45; }
+  /* liste */
+  .list { display: flex; flex-direction: column; gap: 30px; margin-top: 64px; }
+  .li { display: flex; align-items: center; gap: 30px; font: 600 42px/1.25 "IN"; }
+  .li i { flex: none; width: 66px; height: 66px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; }
+  .dark .li i { background: var(--orange); }
+  /* adım */
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 60px; }
+  .st { background: #fff; border-radius: 30px; padding: 40px 36px; box-shadow: 0 10px 30px rgba(11,34,51,.06); }
+  .st .n { font: 700 34px/1 "SG"; color: var(--blue); }
+  .st h3 { font: 700 40px/1.12 "SG"; margin: 22px 0 14px; letter-spacing: -0.01em; }
+  .st p { font: 400 30px/1.35 "IN"; color: var(--muted); }
+  /* sohbet */
+  .phone { margin-top: 54px; background: #E9E2D8; border-radius: 40px; overflow: hidden; box-shadow: 0 24px 60px rgba(11,34,51,.18); }
+  .ph { background: #0E3A33; color: #fff; display: flex; align-items: center; gap: 22px; padding: 28px 34px; }
+  .ph .av { width: 64px; height: 64px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; font: 700 26px "SG"; }
+  .ph b { font: 600 34px/1.1 "IN"; } .ph small { display: block; font: 400 24px/1.2 "IN"; opacity: .7; margin-top: 4px; }
+  .msgs { padding: 34px 30px 40px; display: flex; flex-direction: column; gap: 22px; }
+  .m { max-width: 82%; padding: 22px 28px 26px; border-radius: 26px; font: 400 33px/1.38 "IN"; color: #111; white-space: pre-line; box-shadow: 0 2px 3px rgba(0,0,0,.08); }
+  .m.in { background: #fff; align-self: flex-start; border-top-left-radius: 8px; }
+  .m.out { background: #D9FDD3; align-self: flex-end; border-top-right-radius: 8px; }
+  .m small { display: block; text-align: right; font-size: 22px; color: #667; margin-top: 6px; }
+  /* soru */
+  .q { width: 120px; height: 120px; border-radius: 34px; background: var(--orange); display: grid; place-items: center; font: 700 80px/1 "SG"; color: var(--navy); margin-bottom: 48px; }
+</style></head>
+<body><div id="p"></div>
+<script>
+const LOGO = (s, bg = "#0A5BD3") => `<svg width="${s}" height="${s}" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="${bg}"/><circle cx="13" cy="23" r="3.2" fill="#F6F8FB"/><path d="M13 15a8 8 0 0 1 8 8" stroke="#F6F8FB" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M13 9a14 14 0 0 1 14 14" stroke="#F6F8FB" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".6"/></svg>`;
+const CHECK = `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>`;
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const FOOT = `<div class="foot">${LOGO(64)}<b>Shuttle<i>Ping</i></b><span>shuttleping.com</span></div>`;
+const TEMA = { baslik: "dark", soru: "dark", liste: "light", adim: "light", sohbet: "light" };
+const KIM = { sp: ["in", ""], sen: ["out", "Siz"], sofor: ["out", "Şoför"], otel: ["out", "Otel"] };
+
+/** Bir gönderiyi çizer. p: takvim.json'daki bir kayıt */
+window.ciz = (p) => {
+  const el = document.getElementById("p");
+  const tema = p.tema || TEMA[p.tur] || "dark";
+  el.className = tema;
+  const uzun = (p.baslik || "").length > 46 || (p.baslik || "").split("\n").length > 2;
+  let govde = "";
+  if (p.tur === "baslik") govde = `<div class="grow"></div><div class="ust">${esc(p.ust)}</div><h1>${esc(p.baslik)}</h1>${p.alt ? `<div class="alt">${esc(p.alt)}</div>` : ""}<div class="grow" style="flex:.35"></div>`;
+  if (p.tur === "soru") govde = `<div class="grow"></div><div class="q">?</div><div class="ust">${esc(p.ust)}</div><h1 class="${uzun ? "k" : ""}">${esc(p.baslik)}</h1>${p.alt ? `<div class="alt">${esc(p.alt)}</div>` : ""}<div class="grow" style="flex:.35"></div>`;
+  if (p.tur === "liste") govde = `<div class="grow" style="flex:.5"></div><div class="ust">${esc(p.ust)}</div><h1 class="${uzun ? "k" : ""}">${esc(p.baslik)}</h1>
+      <div class="list">${p.maddeler.map((m) => `<div class="li"><i>${CHECK}</i><span>${esc(m)}</span></div>`).join("")}</div><div class="grow"></div>`;
+  if (p.tur === "adim") govde = `<div class="grow" style="flex:.5"></div><div class="ust">${esc(p.ust)}</div><h1 class="k">${esc(p.baslik)}</h1>
+      <div class="steps">${p.adimlar.map(([h, t], i) => `<div class="st"><div class="n">0${i + 1}</div><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join("")}</div><div class="grow"></div>`;
+  if (p.tur === "sohbet") govde = `<div class="grow" style="flex:.5"></div><div class="ust">${esc(p.ust)}</div><h1 class="k">${esc(p.baslik)}</h1>
+      <div class="phone"><div class="ph"><div class="av">SP</div><div><b>ShuttlePing</b><small>işletme hesabı</small></div></div>
+      <div class="msgs">${p.mesajlar.map(([k, t], i) => `<div class="m ${KIM[k][0]}">${esc(t)}<small>09:${String(12 + i).padStart(2, "0")}${KIM[k][0] === "out" ? " ✓✓" : ""}</small></div>`).join("")}</div></div><div class="grow"></div>`;
+  el.innerHTML = govde + FOOT;
+};
+/** Profil fotoğrafı (1080×1080) */
+window.profil = () => {
+  document.documentElement.style.height = document.body.style.height = "1080px";
+  const el = document.getElementById("p");
+  el.className = ""; el.style.cssText = "height:1080px;padding:0;display:grid;place-items:center;background:#0A5BD3";
+  el.innerHTML = LOGO(760, "#0A5BD3");
+};
+window.hazir = document.fonts.ready;
+</script></body></html>
