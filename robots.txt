@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shuttleping.com/sitemap.xml
